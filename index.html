@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SiliconVault — Consumer Cybersecurity &amp; Digital Privacy</title>
+  <meta name="description" content="Daily 60-second consumer cybersecurity briefs on YouTube Shorts and Instagram Reels. Practical tools and guides to protect your money, identity, and privacy." />
+  <meta property="og:title" content="SiliconVault — Consumer Cybersecurity &amp; Digital Privacy" />
+  <meta property="og:description" content="Practical tools and checklists to protect your accounts, devices, and identity from everyday digital threats." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://siliconvault-hq.github.io/" />
+  <style>
+    :root {
+      --bg: #070b12;
+      --surface: #0f1724;
+      --surface-hover: #152033;
+      --border: #1e2d45;
+      --text: #e8eef7;
+      --muted: #93a4bd;
+      --accent: #facc15;
+      --accent-soft: rgba(250, 204, 21, 0.12);
+      --cyan: #38bdf8;
+      --cyan-soft: rgba(56, 189, 248, 0.12);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top, #101b2e 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding: 28px 16px 48px;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(250, 204, 21, 0.28);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 6vw, 38px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .tagline {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 520px;
+      margin: 0 auto 18px;
+    }
+
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .social-pill:hover {
+      background: var(--surface-hover);
+      border-color: var(--cyan);
+      transform: translateY(-1px);
+    }
+
+    section {
+      margin-top: 26px;
+    }
+
+    .section-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 12px;
+      padding-left: 2px;
+    }
+
+    .card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    a.card:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .card-featured {
+      border-color: rgba(250, 204, 21, 0.45);
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.08), var(--surface) 60%);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .pill-tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .pill-gold {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(250, 204, 21, 0.3);
+    }
+
+    .pill-cyan {
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .card-desc {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .card-cta {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .checklist {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .checklist li {
+      list-style: none;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(30, 45, 69, 0.7);
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .checklist li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .checklist li:first-child {
+      padding-top: 0;
+    }
+
+    .checklist strong {
+      color: var(--text);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .checklist a {
+      color: var(--cyan);
+      text-decoration: none;
+    }
+
+    .checklist a:hover {
+      text-decoration: underline;
+    }
+
+    .about-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 34px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    footer p {
+      margin-bottom: 8px;
+    }
+
+    footer a {
+      color: var(--cyan);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="badge">Consumer Cybersecurity &amp; Privacy</div>
+      <h1>SiliconVault</h1>
+      <p class="tagline">
+        Daily 60-second breakdowns of real digital threats—SIM swaps, ATM skimmers, public Wi-Fi traps, data brokers, and AI voice scams—plus practical ways to stay protected.
+      </p>
+      <nav class="socials" aria-label="Official Channels">
+        <a class="social-pill" href="https://www.youtube.com/@siliconvaultofficial" target="_blank" rel="noopener noreferrer">
+          YouTube &middot; @siliconvaultofficial
+        </a>
+        <a class="social-pill" href="https://www.instagram.com/siliconvault.official/" target="_blank" rel="noopener noreferrer">
+          Instagram &middot; @siliconvault.official
+        </a>
+      </nav>
+    </header>
+
+    <section aria-labelledby="tools-heading">
+      <h2 id="tools-heading" class="section-title">Featured Tools &amp; Partner Links</h2>
+      <div class="card-list">
+        <!--
+          PROTECTED PARTNER SLOTS (uncomment as each program is approved):
+          - VPN & Public Wi-Fi Protection (Surfshark / NordVPN / Proton VPN)
+          - Identity Theft & Data Broker Removal (Surfshark One+ / Aura)
+          - Password & 2FA Manager (Proton Pass / NordPass / 1Password)
+        -->
+
+        <a class="card card-featured" href="https://try.elevenlabs.io/q6zzt8q4enaw" target="_blank" rel="noopener noreferrer sponsored">
+          <div class="card-top">
+            <span class="card-title">ElevenLabs — AI Voice Platform</span>
+            <span class="pill-tag pill-gold">Featured in Videos</span>
+          </div>
+          <p class="card-desc">
+            The ultra-realistic AI voice synthesis technology we demonstrate in our voice-cloning security episodes and creator workflows. Try it free.
+          </p>
+          <span class="card-cta">Try ElevenLabs Free &rarr;</span>
+        </a>
+      </div>
+    </section>
+
+    <section aria-labelledby="checklist-heading">
+      <h2 id="checklist-heading" class="section-title">Free 5-Minute US Security Checklist</h2>
+      <ul class="checklist">
+        <li>
+          <strong>1. Freeze Your Credit Reports (Free by US Law)</strong>
+          Prevent identity thieves from opening new loans in your name at
+          <a href="https://www.equifax.com/personal/credit-report-services/credit-freeze/" target="_blank" rel="noopener noreferrer">Equifax</a>,
+          <a href="https://www.experian.com/freeze/center.html" target="_blank" rel="noopener noreferrer">Experian</a>, and
+          <a href="https://www.transunion.com/credit-freeze" target="_blank" rel="noopener noreferrer">TransUnion</a>.
+        </li>
+        <li>
+          <strong>2. Check If Your Email Was Exposed in Data Breaches</strong>
+          Run a free check on
+          <a href="https://haveibeenpwned.com/" target="_blank" rel="noopener noreferrer">Have I Been Pwned</a>
+          and change any reused passwords immediately.
+        </li>
+        <li>
+          <strong>3. Lock Your Mobile Carrier Account Against SIM Swapping</strong>
+          Call your carrier (AT&amp;T, Verizon, T-Mobile) or open their app to enable a <em>Port-Out Lock</em> and a custom account PIN.
+        </li>
+        <li>
+          <strong>4. Ditch SMS 2FA for Banking &amp; Email</strong>
+          Switch critical accounts to an authenticator app or a hardware security key so fake cell towers and SIM swaps cannot intercept your codes.
+        </li>
+        <li>
+          <strong>5. Turn Off Auto-Join for Public Wi-Fi</strong>
+          Disable automatic Wi-Fi connection in your phone settings so your device stops broadcasting past network names to rogue hotspots.
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="about-heading">
+      <h2 id="about-heading" class="section-title">About SiliconVault</h2>
+      <div class="about-box">
+        SiliconVault publishes daily short-form educational videos focused on helping everyday US consumers spot modern scams, understand hidden device privacy risks, and take practical defensive action—without technical jargon or hype.
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        <strong>Affiliate Disclosure:</strong> Some links on this site are affiliate links. If you sign up or make a purchase through them, SiliconVault may earn a commission at no extra cost to you. We only recommend tools aligned with our audience's security and privacy needs.
+      </p>
+      <p>
+        &copy; 2026 SiliconVault &middot;
+        <a href="privacy.html">Privacy Policy &amp; Disclosure</a>
+      </p>
+    </footer>
+  </main>
+</body>
+</html>

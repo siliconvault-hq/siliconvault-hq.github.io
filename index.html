@@ -373,17 +373,6 @@
           </p>
           <span class="card-cta">Get AdGuard VPN &rarr;</span>
         </a>
-
-        <a class="card" href="https://try.elevenlabs.io/q6zzt8q4enaw" target="_blank" rel="noopener noreferrer sponsored">
-          <div class="card-top">
-            <span class="card-title">ElevenLabs — AI Voice Platform</span>
-            <span class="pill-tag pill-cyan">AI Voice Videos</span>
-          </div>
-          <p class="card-desc">
-            The ultra-realistic AI voice synthesis technology demonstrated in our voice-cloning security episodes and creator workflows. Try it free.
-          </p>
-          <span class="card-cta">Try ElevenLabs Free &rarr;</span>
-        </a>
       </div>
     </section>
 
@@ -427,7 +416,7 @@
 
     <footer>
       <p>
-        <strong>Affiliate Disclosure:</strong> Some links on this site are affiliate links. If you sign up or make a purchase through them, SiliconVault may earn a commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.
+        <strong>FTC Affiliate Disclosure:</strong> Some links on this site are affiliate links. If you sign up or make a purchase through them, SiliconVault may earn a commission at no extra cost to you.
       </p>
       <p>
         &copy; 2026 SiliconVault &middot;
@@ -435,5 +424,24 @@
       </p>
     </footer>
   </main>
+  <script>
+    (function () {
+      var raw = new URLSearchParams(window.location.search).get("src") || "hub";
+      var src = raw.toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 16) || "hub";
+      var tag = src === "hub" ? "hub" : "hub_" + src;
+      document.querySelectorAll('a.card[href]').forEach(function (el) {
+        try {
+          var u = new URL(el.href);
+          if (u.hostname.indexOf("getproton.me") !== -1) {
+            u.searchParams.set("aff_sub", tag);
+            el.href = u.toString();
+          } else if (u.hostname.indexOf("adguard") !== -1) {
+            u.searchParams.set("subid", tag);
+            el.href = u.toString();
+          }
+        } catch (_) {}
+      });
+    })();
+  </script>
 </body>
 </html>

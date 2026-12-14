@@ -551,6 +551,11 @@
           <a class="inline-link" href="https://www.equifax.com/personal/credit-report-services/credit-freeze/" target="_blank" rel="noopener noreferrer">Equifax</a>,
           <a class="inline-link" href="https://www.experian.com/freeze/center.html" target="_blank" rel="noopener noreferrer">Experian</a>, and
           <a class="inline-link" href="https://www.transunion.com/credit-freeze" target="_blank" rel="noopener noreferrer">TransUnion</a>.
+          <div>
+            <a class="step-tip" href="https://deal.incogni.io/aff_c?offer_id=2&amp;aff_id=3335" target="_blank" rel="noopener noreferrer sponsored">
+              Wipe your home address &amp; phone from data brokers with Incogni &rarr;
+            </a>
+          </div>
         </div>
       </article>
 
@@ -615,12 +620,12 @@
       </article>
     </section>
 
-    <!-- Core Toolkit (Top 3) -->
+    <!-- Core Toolkit (Top 4 — 4 distinct categories, zero overlap) -->
     <section aria-labelledby="toolkit-heading">
       <div class="section-head">
-        <h2 id="toolkit-heading">Essential Protection Toolkit (Top 3)</h2>
+        <h2 id="toolkit-heading">Essential Protection Toolkit (Top 4)</h2>
         <p>
-          If you only install three security tools this year, start with these vetted picks.
+          Four non-overlapping tools that cover Wi-Fi, scam links, data brokers, and passwords.
         </p>
       </div>
 
@@ -647,6 +652,17 @@
           <span class="tool-cta">Explore Surfshark Anti-Scam &rarr;</span>
         </a>
 
+        <a class="tool-card" href="https://deal.incogni.io/aff_c?offer_id=2&amp;aff_id=3335" target="_blank" rel="noopener noreferrer sponsored">
+          <div class="tool-top">
+            <span class="tool-name">Incogni — Automated Data Broker Removal</span>
+            <span class="badge cyan">Identity Privacy</span>
+          </div>
+          <p class="tool-desc">
+            Automatically sends legal removal requests to hundreds of US people-search sites and data brokers selling your home address, phone number, and family details.
+          </p>
+          <span class="tool-cta">Remove My Data with Incogni &rarr;</span>
+        </a>
+
         <a class="tool-card" href="https://go.getproton.me/aff_c?offer_id=38&amp;aff_id=22568" target="_blank" rel="noopener noreferrer sponsored">
           <div class="tool-top">
             <span class="tool-name">Proton Pass — Encrypted Password Manager &amp; Email Aliases</span>
@@ -657,7 +673,6 @@
           </p>
           <span class="tool-cta">Try Proton Pass Free &rarr;</span>
         </a>
-        <!-- Slot ready for Incogni (Data Broker Removal) once approved -->
       </div>
 
       <!-- Remaining vetted tools -->
@@ -820,7 +835,7 @@
       updateUI();
     })();
 
-    /* 2. Preserve ?src= attribution across all affiliate links (Surfshark, Proton, AdGuard) */
+    /* 2. Preserve ?src= attribution across all affiliate links (Surfshark, Incogni, Proton, AdGuard) */
     (function () {
       var raw = new URLSearchParams(window.location.search).get("src") || "hub";
       var src = raw.toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 16) || "hub";
@@ -830,7 +845,8 @@
           var u = new URL(el.href);
           if (
             u.hostname.indexOf("getproton.me") !== -1 ||
-            u.hostname.indexOf("surfshark.net") !== -1
+            u.hostname.indexOf("surfshark.net") !== -1 ||
+            u.hostname.indexOf("incogni.io") !== -1
           ) {
             u.searchParams.set("aff_sub", tag);
             el.href = u.toString();

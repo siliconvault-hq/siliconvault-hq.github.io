@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SiliconVault — Free 5-Minute US Security Checklist &amp; Privacy Toolkit</title>
+  <title>SiliconVault — 5-Minute US Security Checklist &amp; 2027 Family Cyber Lockdown Kit</title>
   <meta
     name="description"
-    content="Free 5-minute US consumer cybersecurity checklist and vetted privacy tools to protect your money, accounts, and identity from everyday digital threats."
+    content="Free 5-minute US consumer cybersecurity quick-start checklist, the complete 2027 Home &amp; Family Cyber Lockdown Kit ($7 PDF), and automated US data broker removal."
   />
-  <meta property="og:title" content="SiliconVault — Consumer Cybersecurity &amp; Digital Privacy" />
-  <meta property="og:description" content="Practical tools and checklists to protect your accounts, devices, and identity from everyday digital threats." />
+  <meta property="og:title" content="SiliconVault — US Home &amp; Family Cyber Lockdown" />
+  <meta property="og:description" content="Lock down your router, phone, bank accounts, and family privacy against modern US scams and data brokers." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://siliconvault-hq.github.io/" />
   <meta name="theme-color" content="#09090B" />
@@ -17,17 +17,23 @@
     :root {
       --bg: #09090b;
       --surface: #121216;
-      --surface-hover: #18181e;
+      --surface-elevated: #17171d;
+      --surface-hover: #1c1c24;
       --border: #27272a;
       --border-strong: #3f3f46;
       --text: #fafafa;
       --muted: #a1a1aa;
+      --subtle: #71717a;
       --green: #22c55e;
+      --green-dark: #052e16;
       --green-soft: rgba(34, 197, 94, 0.12);
-      --green-border: rgba(34, 197, 94, 0.35);
+      --green-border: rgba(34, 197, 94, 0.38);
       --cyan: #06b6d4;
       --cyan-soft: rgba(6, 182, 212, 0.12);
-      --radius: 14px;
+      --cyan-border: rgba(6, 182, 212, 0.36);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.12);
+      --radius: 16px;
     }
 
     * {
@@ -43,30 +49,30 @@
     body {
       background-color: var(--bg);
       background-image: radial-gradient(
-        circle at 50% -10%,
-        rgba(34, 197, 94, 0.12),
-        transparent 48%
+        circle at 50% -8%,
+        rgba(34, 197, 94, 0.15),
+        transparent 46%
       );
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto,
         Helvetica, Arial, sans-serif;
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
-      padding: 20px 16px 56px;
+      padding: 18px 16px 56px;
     }
 
     .container {
-      max-width: 680px;
+      max-width: 620px;
       margin: 0 auto;
     }
 
-    /* Header / Brand */
+    /* Topbar */
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
     .brand {
@@ -76,7 +82,7 @@
       text-decoration: none;
       color: var(--text);
       font-weight: 700;
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       letter-spacing: -0.02em;
     }
 
@@ -93,9 +99,9 @@
     }
 
     .pill-tag {
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       color: var(--green);
       background: var(--green-soft);
@@ -107,62 +113,207 @@
 
     /* Hero */
     .hero {
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
-    h1 {
-      font-size: clamp(1.65rem, 5vw, 2.2rem);
-      line-height: 1.18;
+    .hero h1 {
+      font-size: clamp(1.55rem, 5.2vw, 2.05rem);
+      line-height: 1.16;
       letter-spacing: -0.03em;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .hero p {
       color: var(--muted);
-      font-size: 0.96rem;
+      font-size: 0.94rem;
     }
 
-    .disclosure-mini {
-      margin-top: 12px;
-      font-size: 0.78rem;
-      color: #71717a;
+    /* Primary Offer Card: $7 Lockdown Kit */
+    .kit-card {
+      position: relative;
+      background: linear-gradient(
+        180deg,
+        rgba(34, 197, 94, 0.11) 0%,
+        var(--surface) 58%
+      );
+      border: 1.5px solid var(--green-border);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      margin-bottom: 26px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45),
+        0 0 28px rgba(34, 197, 94, 0.08);
     }
 
-    .disclosure-mini a {
+    .kit-eyebrow-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .badge-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid var(--green-border);
+    }
+
+    .price-pill {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .price-strike {
+      font-size: 0.84rem;
+      color: var(--subtle);
+      text-decoration: line-through;
+    }
+
+    .price-now {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .price-note {
+      font-size: 0.75rem;
       color: var(--muted);
-      text-underline-offset: 3px;
+      font-weight: 500;
     }
 
-    /* Progress bar */
+    .kit-title {
+      font-size: 1.24rem;
+      font-weight: 750;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .kit-sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .kit-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 18px;
+    }
+
+    .kit-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: #e4e4e7;
+      line-height: 1.45;
+    }
+
+    .kit-check {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      color: var(--green);
+      display: grid;
+      place-items: center;
+      font-size: 0.7rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .kit-list strong {
+      color: var(--text);
+    }
+
+    .btn-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      text-decoration: none;
+      background: var(--green);
+      color: var(--green-dark);
+      font-weight: 800;
+      font-size: 0.98rem;
+      letter-spacing: -0.01em;
+      padding: 14px 18px;
+      border-radius: 12px;
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .kit-meta {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    /* Section Header */
+    .section-head {
+      margin-bottom: 12px;
+    }
+
+    .section-head h2 {
+      font-size: 1.12rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 3px;
+    }
+
+    .section-head p {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Mini 3-Item Quick Checklist */
     .progress-wrap {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
+      padding: 11px 14px;
+      margin-bottom: 10px;
     }
 
     .progress-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.82rem;
-      margin-bottom: 8px;
-    }
-
-    .progress-header strong {
-      color: var(--text);
+      font-size: 0.8rem;
+      margin-bottom: 7px;
     }
 
     .progress-count {
       color: var(--green);
-      font-weight: 600;
+      font-weight: 700;
       font-variant-numeric: tabular-nums;
     }
 
     .progress-track {
       width: 100%;
-      height: 7px;
+      height: 6px;
       background: #1f1f24;
       border-radius: 999px;
       overflow: hidden;
@@ -176,19 +327,18 @@
       transition: width 0.25s ease;
     }
 
-    /* Checklist */
     .checklist {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-bottom: 36px;
+      gap: 9px;
+      margin-bottom: 28px;
     }
 
     .step-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
+      border-radius: 13px;
+      padding: 14px 15px;
       transition: border-color 0.2s ease, background-color 0.2s ease;
     }
 
@@ -200,15 +350,15 @@
     .step-head {
       display: flex;
       align-items: flex-start;
-      gap: 12px;
+      gap: 11px;
       cursor: pointer;
     }
 
     .step-check {
       appearance: none;
       -webkit-appearance: none;
-      width: 22px;
-      height: 22px;
+      width: 21px;
+      height: 21px;
       margin-top: 2px;
       border-radius: 6px;
       border: 1.5px solid var(--border-strong);
@@ -227,15 +377,15 @@
 
     .step-check:checked::after {
       content: "";
-      width: 6px;
-      height: 10px;
-      border: solid #052e16;
-      border-width: 0 2.5px 2.5px 0;
+      width: 5px;
+      height: 9px;
+      border: solid var(--green-dark);
+      border-width: 0 2.4px 2.4px 0;
       transform: rotate(45deg) translate(-1px, -1px);
     }
 
     .step-title {
-      font-size: 1rem;
+      font-size: 0.95rem;
       font-weight: 650;
       letter-spacing: -0.01em;
       color: var(--text);
@@ -246,230 +396,176 @@
     }
 
     .step-body {
-      margin-top: 8px;
-      padding-left: 34px;
-      font-size: 0.9rem;
+      margin-top: 6px;
+      padding-left: 32px;
+      font-size: 0.86rem;
       color: var(--muted);
     }
 
-    .step-body a.inline-link {
-      color: var(--text);
-      text-decoration: underline;
-      text-decoration-color: var(--border-strong);
-      text-underline-offset: 3px;
-      font-weight: 500;
+    .step-path {
+      display: inline-block;
+      margin-top: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.77rem;
+      color: #d4d4d8;
+      background: #18181f;
+      border: 1px solid var(--border);
+      padding: 3px 7px;
+      border-radius: 6px;
     }
 
-    .step-body a.inline-link:hover {
-      color: var(--green);
-      text-decoration-color: var(--green);
+    /* Single Anchor Affiliate Card: Incogni */
+    .broker-card {
+      background: linear-gradient(
+        180deg,
+        rgba(6, 182, 212, 0.09) 0%,
+        var(--surface) 62%
+      );
+      border: 1px solid var(--cyan-border);
+      border-radius: var(--radius);
+      padding: 19px 18px;
+      margin-bottom: 26px;
     }
 
-    .step-tip {
-      margin-top: 10px;
-      display: inline-flex;
+    .broker-top {
+      display: flex;
       align-items: center;
-      gap: 6px;
-      font-size: 0.84rem;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .badge-cyan {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      border: 1px solid var(--cyan-border);
+    }
+
+    .badge-alert {
+      font-size: 0.7rem;
       font-weight: 600;
-      color: var(--green);
-      text-decoration: none;
-      background: var(--green-soft);
-      border: 1px solid var(--green-border);
-      padding: 6px 11px;
-      border-radius: 8px;
-      transition: background-color 0.15s ease;
+      color: #fca5a5;
+      background: var(--red-soft);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      padding: 3px 8px;
+      border-radius: 999px;
     }
 
-    .step-tip:hover {
-      background: rgba(34, 197, 94, 0.2);
+    .broker-title {
+      font-size: 1.12rem;
+      font-weight: 750;
+      letter-spacing: -0.015em;
+      margin-bottom: 7px;
     }
 
-    /* Section Headings */
-    .section-head {
+    .broker-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
       margin-bottom: 14px;
     }
 
-    .section-head h2 {
-      font-size: 1.25rem;
-      letter-spacing: -0.02em;
-      margin-bottom: 4px;
+    .broker-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 15px;
     }
 
-    .section-head p {
-      font-size: 0.88rem;
+    @media (max-width: 440px) {
+      .broker-compare {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cmp-box {
+      background: rgba(9, 9, 11, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 11px;
+      font-size: 0.8rem;
+    }
+
+    .cmp-box.bad strong {
+      color: #fca5a5;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .cmp-box.good {
+      border-color: var(--cyan-border);
+    }
+
+    .cmp-box.good strong {
+      color: var(--cyan);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .cmp-box span {
       color: var(--muted);
     }
 
-    /* Toolkit Cards */
-    .tool-grid {
+    .btn-secondary {
       display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .tool-card {
-      display: block;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
       text-decoration: none;
-      color: inherit;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 18px;
-      transition: border-color 0.2s ease, transform 0.15s ease,
-        background-color 0.2s ease;
+      background: var(--cyan-soft);
+      color: #67e8f9;
+      border: 1px solid var(--cyan-border);
+      font-weight: 700;
+      font-size: 0.93rem;
+      padding: 12px 16px;
+      border-radius: 11px;
+      transition: background-color 0.15s ease, transform 0.14s ease;
     }
 
-    .tool-card:hover {
-      background: var(--surface-hover);
-      border-color: var(--border-strong);
+    .btn-secondary:hover {
+      background: rgba(6, 182, 212, 0.2);
       transform: translateY(-1px);
     }
 
-    .tool-card.featured {
-      border-color: var(--green-border);
-      background: linear-gradient(
-        180deg,
-        rgba(34, 197, 94, 0.07) 0%,
-        var(--surface) 100%
-      );
-    }
-
-    .tool-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 6px;
-      flex-wrap: wrap;
-    }
-
-    .tool-name {
-      font-size: 1.02rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-
-    .badge {
-      font-size: 0.7rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: #1f1f24;
-      color: var(--muted);
-      border: 1px solid var(--border);
-    }
-
-    .badge.top {
-      background: var(--green-soft);
-      color: var(--green);
-      border-color: var(--green-border);
-    }
-
-    .badge.cyan {
-      background: var(--cyan-soft);
-      color: var(--cyan);
-      border-color: rgba(6, 182, 212, 0.35);
-    }
-
-    .tool-desc {
-      font-size: 0.89rem;
-      color: var(--muted);
-      margin-bottom: 12px;
-    }
-
-    .tool-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.88rem;
-      font-weight: 650;
-      color: var(--green);
-    }
-
-    /* More Tools Expandable */
-    details.more-tools {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      margin-bottom: 36px;
-      overflow: hidden;
-    }
-
-    details.more-tools summary {
-      list-style: none;
-      cursor: pointer;
-      padding: 14px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--text);
-      user-select: none;
-    }
-
-    details.more-tools summary::-webkit-details-marker {
-      display: none;
-    }
-
-    details.more-tools summary .chevron {
-      color: var(--muted);
-      transition: transform 0.2s ease;
-    }
-
-    details.more-tools[open] summary .chevron {
-      transform: rotate(180deg);
-    }
-
-    .more-tools-body {
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      border-top: 1px solid var(--border);
-    }
-
-    /* About & Footer */
+    /* Socials & Footer */
     .about {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      margin-bottom: 20px;
-    }
-
-    .about h2 {
-      font-size: 1.02rem;
-      margin-bottom: 6px;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 18px;
     }
 
     .about p {
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       color: var(--muted);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .social-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
     }
 
     .social-btn {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       text-decoration: none;
       color: var(--text);
       background: #1a1a20;
       border: 1px solid var(--border);
-      padding: 8px 13px;
-      border-radius: 9px;
-      font-size: 0.84rem;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.81rem;
       font-weight: 500;
       transition: border-color 0.15s ease;
     }
@@ -480,12 +576,12 @@
 
     footer {
       border-top: 1px solid var(--border);
-      padding-top: 18px;
-      font-size: 0.78rem;
-      color: #71717a;
+      padding-top: 16px;
+      font-size: 0.76rem;
+      color: var(--subtle);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     footer strong {
@@ -500,7 +596,7 @@
 </head>
 <body>
   <main class="container">
-    <!-- Header -->
+    <!-- Topbar -->
     <header class="topbar">
       <a class="brand" href="#top">
         <span class="brand-icon" aria-hidden="true">
@@ -511,289 +607,207 @@
         </span>
         SiliconVault
       </a>
-      <span class="pill-tag">Free US Checklist</span>
+      <span class="pill-tag">US Security Hub</span>
     </header>
 
     <!-- Hero -->
     <section class="hero" id="top">
-      <h1>Free 5-Minute US Security Checklist</h1>
+      <h1>Lock Down Your Devices, Home Wi-Fi &amp; Family Identity</h1>
       <p>
-        Lock down your phone, bank accounts, and identity in five practical steps.
-        No technical jargon—just the exact defenses we cover in our daily 30-second breakdowns.
-      </p>
-      <p class="disclosure-mini">
-        Free guide. Contains vetted affiliate recommendations below —
-        <a href="#disclosure">FTC Disclosure</a>.
+        Start with the free 3-step quick checklist below—or grab the complete printable
+        2027 household playbook to protect your router, phones, and parents in one afternoon.
       </p>
     </section>
 
-    <!-- Interactive Checklist Progress -->
-    <div class="progress-wrap" aria-live="polite">
-      <div class="progress-header">
-        <strong>Your Protection Progress</strong>
-        <span class="progress-count" id="progressText">0 / 5 completed</span>
+    <!-- ===================================================================== -->
+    <!-- PRIMARY OFFER (#1): $7 DIGITAL LOCKDOWN KIT (DIRECT PAYHIP CHECKOUT)  -->
+    <!-- ===================================================================== -->
+    <section class="kit-card" aria-labelledby="kit-heading">
+      <div class="kit-eyebrow-row">
+        <span class="badge-primary">Instant PDF Playbook &amp; Cheat Sheets</span>
+        <span class="price-pill">
+          <span class="price-strike">$19</span>
+          <span class="price-now">$7</span>
+          <span class="price-note">one-time</span>
+        </span>
       </div>
-      <div class="progress-track">
-        <div class="progress-fill" id="progressFill"></div>
-      </div>
-    </div>
 
-    <!-- 5-Step Checklist -->
-    <section class="checklist" aria-label="5-Minute US Security Checklist">
-      <article class="step-card" data-step="1">
-        <label class="step-head">
-          <input class="step-check" type="checkbox" data-id="step-1" />
-          <span class="step-title">1. Freeze Your Credit Reports (Free by US Law)</span>
-        </label>
-        <div class="step-body">
-          Stop identity thieves from opening new loans or credit cards in your name.
-          Place a free security freeze at all three bureaus:
-          <a class="inline-link" href="https://www.equifax.com/personal/credit-report-services/credit-freeze/" target="_blank" rel="noopener noreferrer">Equifax</a>,
-          <a class="inline-link" href="https://www.experian.com/freeze/center.html" target="_blank" rel="noopener noreferrer">Experian</a>, and
-          <a class="inline-link" href="https://www.transunion.com/credit-freeze" target="_blank" rel="noopener noreferrer">TransUnion</a>.
-          <div>
-            <a class="step-tip" href="https://deal.incogni.io/aff_c?offer_id=2&amp;aff_id=3335" target="_blank" rel="noopener noreferrer sponsored">
-              Wipe your home address &amp; phone from data brokers with Incogni &rarr;
-            </a>
-          </div>
-        </div>
-      </article>
+      <h2 class="kit-title" id="kit-heading">
+        The 2027 US Home &amp; Family Cyber Lockdown Kit
+      </h2>
+      <p class="kit-sub">
+        Stop piecing together 30-second clips. Get every exact menu path, router table,
+        and emergency US recovery phone number in one clean, print-ready PDF.
+      </p>
 
-      <article class="step-card" data-step="2">
-        <label class="step-head">
-          <input class="step-check" type="checkbox" data-id="step-2" />
-          <span class="step-title">2. Check If Your Email Was Exposed in Data Breaches</span>
-        </label>
-        <div class="step-body">
-          Run a free check on
-          <a class="inline-link" href="https://haveibeenpwned.com/" target="_blank" rel="noopener noreferrer">Have I Been Pwned</a>
-          and immediately replace any reused passwords with unique ones.
-          <div>
-            <a class="step-tip" href="https://go.getproton.me/aff_c?offer_id=38&amp;aff_id=22568" target="_blank" rel="noopener noreferrer sponsored">
-              Fix reused logins free with Proton Pass &rarr;
-            </a>
-          </div>
-        </div>
-      </article>
+      <ul class="kit-list">
+        <li>
+          <span class="kit-check" aria-hidden="true">&#10003;</span>
+          <span><strong>15-Minute Home Router Hardening Sheet:</strong> Exact admin gateways &amp; switches for Xfinity, AT&amp;T, Verizon, Spectrum, TP-Link, Netgear &amp; Asus.</span>
+        </li>
+        <li>
+          <span class="kit-check" aria-hidden="true">&#10003;</span>
+          <span><strong>iPhone &amp; Android Anti-Theft Blueprint:</strong> Hidden iOS 18+ &amp; Android 15+ passcode, USB, location, and OAuth permissions thieves exploit.</span>
+        </li>
+        <li>
+          <span class="kit-check" aria-hidden="true">&#10003;</span>
+          <span><strong>Parents &amp; Grandparents Scam-Proofing Setup:</strong> Family AI voice-clone safe-word card + SMS toll, USPS, and bank-call defenses.</span>
+        </li>
+        <li>
+          <span class="kit-check" aria-hidden="true">&#10003;</span>
+          <span><strong>Printable 1-Page Emergency Freeze Card:</strong> Direct US 3-bureau credit freeze, ChexSystems, carrier SIM-swap, and FTC fraud hotlines for your desk drawer.</span>
+        </li>
+        <li>
+          <span class="kit-check" aria-hidden="true">&#10003;</span>
+          <span><strong>Household License Included</strong> &mdash; Buy one $7 copy and print or share it with your spouse, kids, and parents.</span>
+        </li>
+      </ul>
 
-      <article class="step-card" data-step="3">
-        <label class="step-head">
-          <input class="step-check" type="checkbox" data-id="step-3" />
-          <span class="step-title">3. Lock Your Mobile Carrier Account Against SIM Swapping</span>
-        </label>
-        <div class="step-body">
-          Open your carrier app (AT&amp;T, Verizon, or T-Mobile) or call support to turn on a
-          <strong>Port-Out Lock / Number Lock</strong> and set a custom account PIN.
-        </div>
-      </article>
-
-      <article class="step-card" data-step="4">
-        <label class="step-head">
-          <input class="step-check" type="checkbox" data-id="step-4" />
-          <span class="step-title">4. Ditch SMS 2FA for Banking &amp; Email</span>
-        </label>
-        <div class="step-body">
-          Switch critical accounts to an authenticator app or hardware security key so
-          fake cell towers, phishing texts, and SIM swaps cannot intercept your codes.
-          <div>
-            <a class="step-tip" href="https://get.surfshark.net/aff_c?offer_id=2069&amp;aff_id=51825" target="_blank" rel="noopener noreferrer sponsored">
-              Block phishing &amp; scam links with Surfshark Anti-Scam &rarr;
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <article class="step-card" data-step="5">
-        <label class="step-head">
-          <input class="step-check" type="checkbox" data-id="step-5" />
-          <span class="step-title">5. Turn Off Auto-Join for Public Wi-Fi</span>
-        </label>
-        <div class="step-body">
-          Disable automatic Wi-Fi joining in your phone settings so your device stops
-          silently connecting to rogue hotspots at cafes, hotels, and airports.
-          <div>
-            <a class="step-tip" href="https://get.surfshark.net/aff_c?offer_id=2065&amp;aff_id=51825" target="_blank" rel="noopener noreferrer sponsored">
-              Protect unlimited family devices with Surfshark VPN &rarr;
-            </a>
-          </div>
-        </div>
-      </article>
+      <a
+        id="kitCheckoutBtn"
+        class="btn-primary"
+        href="https://payhip.com/b/TdEer"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Download the Complete Family Kit ($7) &rarr;
+      </a>
+      <p class="kit-meta">
+        <strong style="color: #bbf7d0;">Buy once &middot; Share freely with your whole family &amp; parents</strong><br />
+        Instant PDF Download &middot; Secure PayPal / Card Checkout via Payhip &middot; No subscription
+      </p>
     </section>
 
-    <!-- Core Toolkit (Top 4 — 4 distinct categories, zero overlap) -->
-    <section aria-labelledby="toolkit-heading">
+    <!-- ===================================================================== -->
+    <!-- FREE 3-ITEM QUICK-START CHECKLIST (Zero external bounce)              -->
+    <!-- ===================================================================== -->
+    <section aria-labelledby="quick-checklist-heading">
       <div class="section-head">
-        <h2 id="toolkit-heading">Essential Protection Toolkit (Top 4)</h2>
-        <p>
-          Four non-overlapping tools that cover Wi-Fi, scam links, data brokers, and passwords.
-        </p>
+        <h2 id="quick-checklist-heading">Free 5-Minute US Security Quick-Start</h2>
+        <p>Tap each defense as you lock it down on your phone right now.</p>
       </div>
 
-      <div class="tool-grid">
-        <a class="tool-card featured" href="https://get.surfshark.net/aff_c?offer_id=2065&amp;aff_id=51825" target="_blank" rel="noopener noreferrer sponsored">
-          <div class="tool-top">
-            <span class="tool-name">Surfshark VPN — Unlimited Devices &amp; Public Wi-Fi Shield</span>
-            <span class="badge top">Top Pick</span>
-          </div>
-          <p class="tool-desc">
-            Encrypt airport, hotel, and cafe Wi-Fi across unlimited phones and laptops on a single family account, hide your IP, and block trackers automatically.
-          </p>
-          <span class="tool-cta">Get Surfshark VPN &rarr;</span>
-        </a>
-
-        <a class="tool-card" href="https://get.surfshark.net/aff_c?offer_id=2069&amp;aff_id=51825" target="_blank" rel="noopener noreferrer sponsored">
-          <div class="tool-top">
-            <span class="tool-name">Surfshark Anti-Scam — Phishing, Fake SMS &amp; Breach Shield</span>
-            <span class="badge cyan">Scam Defense</span>
-          </div>
-          <p class="tool-desc">
-            Real-time protection against fake bank SMS links, spoofed login pages, malicious QR redirects, and leaked personal data alerts.
-          </p>
-          <span class="tool-cta">Explore Surfshark Anti-Scam &rarr;</span>
-        </a>
-
-        <a class="tool-card" href="https://deal.incogni.io/aff_c?offer_id=2&amp;aff_id=3335" target="_blank" rel="noopener noreferrer sponsored">
-          <div class="tool-top">
-            <span class="tool-name">Incogni — Automated Data Broker Removal</span>
-            <span class="badge cyan">Identity Privacy</span>
-          </div>
-          <p class="tool-desc">
-            Automatically sends legal removal requests to hundreds of US people-search sites and data brokers selling your home address, phone number, and family details.
-          </p>
-          <span class="tool-cta">Remove My Data with Incogni &rarr;</span>
-        </a>
-
-        <a class="tool-card" href="https://go.getproton.me/aff_c?offer_id=38&amp;aff_id=22568" target="_blank" rel="noopener noreferrer sponsored">
-          <div class="tool-top">
-            <span class="tool-name">Proton Pass — Encrypted Password Manager &amp; Email Aliases</span>
-            <span class="badge">Passwords &amp; 2FA</span>
-          </div>
-          <p class="tool-desc">
-            Stop storing passwords in your browser. Generate unique logins, hide your real email with unlimited aliases, and get dark-web breach alerts.
-          </p>
-          <span class="tool-cta">Try Proton Pass Free &rarr;</span>
-        </a>
-      </div>
-
-      <!-- Remaining vetted tools -->
-      <details class="more-tools">
-        <summary>
-          <span>More Vetted Privacy Tools (Swiss VPN, Antivirus, Email &amp; Smart Home)</span>
-          <span class="chevron" aria-hidden="true">&#9662;</span>
-        </summary>
-        <div class="more-tools-body">
-          <a class="tool-card" href="https://go.getproton.me/aff_c?offer_id=26&amp;aff_id=22568" target="_blank" rel="noopener noreferrer sponsored">
-            <div class="tool-top">
-              <span class="tool-name">Proton VPN — Open-Source Swiss Privacy VPN</span>
-              <span class="badge">Strict Privacy</span>
-            </div>
-            <p class="tool-desc">
-              Independently audited Swiss VPN with NetShield malware blocking and strict no-logs protection under Swiss privacy laws.
-            </p>
-            <span class="tool-cta">Get Proton VPN &rarr;</span>
-          </a>
-
-          <a class="tool-card" href="https://get.surfshark.net/aff_c?offer_id=2071&amp;aff_id=51825" target="_blank" rel="noopener noreferrer sponsored">
-            <div class="tool-top">
-              <span class="tool-name">Surfshark Antivirus — Lightweight Malware &amp; Spyware Shield</span>
-              <span class="badge">Device Defense</span>
-            </div>
-            <p class="tool-desc">
-              Real-time virus, spyware, and webcam protection designed to catch infected downloads and info-stealers without slowing down your device.
-            </p>
-            <span class="tool-cta">Get Surfshark Antivirus &rarr;</span>
-          </a>
-
-          <a class="tool-card" href="https://go.getproton.me/aff_c?offer_id=76&amp;aff_id=22568" target="_blank" rel="noopener noreferrer sponsored">
-            <div class="tool-top">
-              <span class="tool-name">Proton Mail — End-to-End Encrypted Email</span>
-              <span class="badge">Private Inbox</span>
-            </div>
-            <p class="tool-desc">
-              Automatically blocks hidden email spy pixels, protects your inbox from phishing, and keeps sensitive financial messages private.
-            </p>
-            <span class="tool-cta">Get Proton Mail &rarr;</span>
-          </a>
-
-          <a class="tool-card" href="https://adguard.com?aid=138739" target="_blank" rel="noopener noreferrer sponsored">
-            <div class="tool-top">
-              <span class="tool-name">AdGuard Ad Blocker — Anti-Phishing &amp; Tracker Shield</span>
-              <span class="badge">Browsing Safety</span>
-            </div>
-            <p class="tool-desc">
-              Blocks malicious redirects, phishing domains, spyware scripts, and invasive ad trackers across your phone and computer.
-            </p>
-            <span class="tool-cta">Get AdGuard Ad Blocker &rarr;</span>
-          </a>
-
-          <a class="tool-card" href="https://adguard-dns.io?aid=138739" target="_blank" rel="noopener noreferrer sponsored">
-            <div class="tool-top">
-              <span class="tool-name">AdGuard DNS — Smart Home &amp; IoT Privacy</span>
-              <span class="badge">Device-Level</span>
-            </div>
-            <p class="tool-desc">
-              Stops smart TVs, robot vacuums, apps, and connected home devices from silently sending telemetry and tracking data in the background.
-            </p>
-            <span class="tool-cta">Explore AdGuard DNS &rarr;</span>
-          </a>
-
-          <a class="tool-card" href="https://go.getproton.me/aff_c?offer_id=43&amp;aff_id=22568" target="_blank" rel="noopener noreferrer sponsored">
-            <div class="tool-top">
-              <span class="tool-name">Proton Drive — End-to-End Encrypted Cloud Storage</span>
-              <span class="badge">Encrypted Cloud</span>
-            </div>
-            <p class="tool-desc">
-              Back up private photos, ID scans, and tax documents with zero-access encryption so not even the cloud provider can read your files.
-            </p>
-            <span class="tool-cta">Try Proton Drive Free &rarr;</span>
-          </a>
-
-          <a class="tool-card" href="https://go.getproton.me/aff_c?offer_id=68&amp;aff_id=22568" target="_blank" rel="noopener noreferrer sponsored">
-            <div class="tool-top">
-              <span class="tool-name">Proton Lumo — Private, Zero-Access AI Assistant</span>
-              <span class="badge">Private AI</span>
-            </div>
-            <p class="tool-desc">
-              Get fast AI answers without feeding your prompts, personal files, or chat history into Big Tech training models.
-            </p>
-            <span class="tool-cta">Explore Proton Lumo &rarr;</span>
-          </a>
+      <div class="progress-wrap" aria-live="polite">
+        <div class="progress-header">
+          <strong>Quick-Start Progress</strong>
+          <span class="progress-count" id="progressText">0 / 3 completed</span>
         </div>
-      </details>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="checklist">
+        <article class="step-card" data-step="1">
+          <label class="step-head">
+            <input class="step-check" type="checkbox" data-id="qs-1" />
+            <span class="step-title">1. Turn Off Public Wi-Fi Auto-Join &amp; Lock-Screen Codes</span>
+          </label>
+          <div class="step-body">
+            Stop your phone from silently connecting to rogue cafe/airport hotspots and hide 2FA SMS previews while your screen is locked.
+            <div>
+              <span class="step-path">Settings &rarr; Wi-Fi &rarr; Ask to Join Networks: Off</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="step-card" data-step="2">
+          <label class="step-head">
+            <input class="step-check" type="checkbox" data-id="qs-2" />
+            <span class="step-title">2. Enable Your Mobile Carrier Port-Out / Number Lock</span>
+          </label>
+          <div class="step-body">
+            Block overnight SIM-swap attacks before scammers hijack your phone number and bank reset texts.
+            <div>
+              <span class="step-path">AT&amp;T Wireless Lock &middot; Verizon Number Lock &middot; T-Mobile Port Out</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="step-card" data-step="3">
+          <label class="step-head">
+            <input class="step-check" type="checkbox" data-id="qs-3" />
+            <span class="step-title">3. Freeze Your Credit Reports at All 3 US Bureaus</span>
+          </label>
+          <div class="step-body">
+            Free under federal law. Blocks identity thieves from opening new credit cards or loans in your name at Equifax, Experian, and TransUnion.
+          </div>
+        </article>
+      </div>
     </section>
 
-    <!-- About & Socials -->
+    <!-- ===================================================================== -->
+    <!-- SINGLE ANCHOR AFFILIATE (#2): INCOGNI (Unsolvable manually)           -->
+    <!-- ===================================================================== -->
+    <section class="broker-card" aria-labelledby="broker-heading">
+      <div class="broker-top">
+        <span class="badge-cyan">Automated Identity Privacy</span>
+        <span class="badge-alert">Cannot Be Fixed in Phone Settings</span>
+      </div>
+
+      <h2 class="broker-title" id="broker-heading">
+        Wipe Your Home Address &amp; Phone From US Data Brokers
+      </h2>
+      <p class="broker-desc">
+        Phone toggles protect your device, but they cannot erase your home address, cell number,
+        and relatives already published across 180+ US people-search sites and data brokers.
+      </p>
+
+      <div class="broker-compare">
+        <div class="cmp-box bad">
+          <strong>Manual Opt-Outs</strong>
+          <span>300+ hours of forms &amp; ID uploads; brokers quietly re-list records every 60–90 days.</span>
+        </div>
+        <div class="cmp-box good">
+          <strong>Incogni Automation</strong>
+          <span>Sends recurring legal removal requests &amp; keeps your profile scrubbed year-round.</span>
+        </div>
+      </div>
+
+      <a
+        class="btn-secondary"
+        href="https://deal.incogni.io/aff_c?offer_id=2&amp;aff_id=3335"
+        target="_blank"
+        rel="noopener noreferrer sponsored"
+      >
+        Remove My Data Automatically with Incogni &rarr;
+      </a>
+    </section>
+
+    <!-- About & Social Channels -->
     <section class="about">
-      <h2>About SiliconVault</h2>
       <p>
-        SiliconVault publishes daily 30-second educational breakdowns focused on helping everyday US consumers spot modern scams—SIM swaps, fake bank SMS alerts, public Wi-Fi traps, data brokers, and AI voice cloning—and take practical defensive action without hype.
+        <strong>SiliconVault</strong> publishes daily 30-second cybersecurity breakdowns helping US families
+        defend against SIM swaps, router backdoors, data brokers, and AI banking scams.
       </p>
       <div class="social-row">
-        <a class="social-btn" href="https://www.youtube.com/@siliconvaultofficial" target="_blank" rel="noopener noreferrer">
-          YouTube &middot; @siliconvaultofficial
-        </a>
         <a class="social-btn" href="https://www.instagram.com/siliconvault.official/" target="_blank" rel="noopener noreferrer">
           Instagram &middot; @siliconvault.official
         </a>
+        <a class="social-btn" href="https://www.youtube.com/@siliconvaultofficial" target="_blank" rel="noopener noreferrer">
+          YouTube &middot; @siliconvaultofficial
+        </a>
       </div>
     </section>
 
-    <!-- Footer & FTC Disclosure -->
+    <!-- FTC Disclosure -->
     <footer id="disclosure">
       <p>
-        <strong>FTC Affiliate Disclosure:</strong> Some links on this site are affiliate links. If you sign up or make a purchase through them, SiliconVault may earn a commission at no extra cost to you.
+        <strong>FTC Affiliate Disclosure:</strong> The Incogni recommendation above is an affiliate link.
+        If you subscribe through it, SiliconVault may earn a commission at no extra cost to you. We only
+        recommend vetted security tools that solve problems native device settings cannot.
       </p>
       <p>
-        &copy; 2026 SiliconVault &middot;
+        &copy; 2026–2027 SiliconVault &middot;
         <a href="privacy.html">Privacy Policy &amp; Disclosure</a>
       </p>
     </footer>
   </main>
 
   <script>
-    /* 1. Interactive checklist state (stored locally in browser) */
+    /* 1. Interactive 3-step quick checklist state (persisted locally) */
     (function () {
-      var STORAGE_KEY = "sv_checklist_v1";
+      var STORAGE_KEY = "sv_quickstart_v2";
       var checkboxes = Array.from(document.querySelectorAll(".step-check"));
       var progressText = document.getElementById("progressText");
       var progressFill = document.getElementById("progressFill");
@@ -816,7 +830,7 @@
             card.classList.remove("done");
           }
         });
-        var pct = Math.round((doneCount / checkboxes.length) * 100);
+        var pct = checkboxes.length ? Math.round((doneCount / checkboxes.length) * 100) : 0;
         progressText.textContent = doneCount + " / " + checkboxes.length + " completed";
         progressFill.style.width = pct + "%";
       }
@@ -835,23 +849,17 @@
       updateUI();
     })();
 
-    /* 2. Preserve ?src= attribution across all affiliate links (Surfshark, Incogni, Proton, AdGuard) */
+    /* 2. Preserve ?src= attribution on Incogni affiliate link (aff_sub) */
     (function () {
       var raw = new URLSearchParams(window.location.search).get("src") || "hub";
-      var src = raw.toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 16) || "hub";
+      var src = raw.toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 24) || "hub";
       var tag = src === "hub" ? "hub" : "hub_" + src;
+
       document.querySelectorAll('a[rel~="sponsored"][href]').forEach(function (el) {
         try {
           var u = new URL(el.href);
-          if (
-            u.hostname.indexOf("getproton.me") !== -1 ||
-            u.hostname.indexOf("surfshark.net") !== -1 ||
-            u.hostname.indexOf("incogni.io") !== -1
-          ) {
+          if (u.hostname.indexOf("incogni.io") !== -1) {
             u.searchParams.set("aff_sub", tag);
-            el.href = u.toString();
-          } else if (u.hostname.indexOf("adguard") !== -1) {
-            u.searchParams.set("subid", tag);
             el.href = u.toString();
           }
         } catch (_) {}

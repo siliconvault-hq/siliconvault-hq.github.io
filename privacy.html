@@ -4,74 +4,443 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy &amp; Affiliate Disclosure — SiliconVault</title>
+  <meta
+    name="description"
+    content="How the SiliconVault hub handles data: GitHub Pages hosting logs, browser-only localStorage for the checklist, ?src= attribution on the Incogni affiliate link, and external Payhip checkout."
+  />
+  <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#09090B" />
   <style>
     :root {
       --bg: #09090b;
       --surface: #121216;
       --border: #27272a;
+      --border-strong: #3f3f46;
       --text: #fafafa;
       --muted: #a1a1aa;
+      --subtle: #71717a;
       --green: #22c55e;
-      --radius: 14px;
+      --green-soft: rgba(34, 197, 94, 0.12);
+      --green-border: rgba(34, 197, 94, 0.38);
+      --cyan: #06b6d4;
+      --cyan-soft: rgba(6, 182, 212, 0.12);
+      --cyan-border: rgba(6, 182, 212, 0.36);
+      --radius: 16px;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image: radial-gradient(circle at 50% -8%, rgba(34, 197, 94, 0.15), transparent 46%);
       color: var(--text);
-      line-height: 1.65;
-      padding: 32px 16px 48px;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto,
+        Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding: 18px 16px 56px;
     }
+
     .container {
       max-width: 680px;
       margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1.04rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      display: grid;
+      place-items: center;
+      color: var(--green);
+      flex-shrink: 0;
+    }
+
+    .back-link {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--green);
+      text-decoration: none;
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      padding: 6px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    h1 {
+      font-size: clamp(1.5rem, 5vw, 1.95rem);
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      margin-bottom: 6px;
+    }
+
+    .updated {
+      color: var(--subtle);
+      font-size: 0.82rem;
+      margin-bottom: 18px;
+    }
+
+    .summary {
+      background: linear-gradient(180deg, rgba(34, 197, 94, 0.1) 0%, var(--surface) 70%);
+      border: 1.5px solid var(--green-border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 22px;
+    }
+
+    .summary h2 {
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+
+    .summary ul {
+      padding-left: 18px;
+      color: #e4e4e7;
+      font-size: 0.88rem;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    nav.toc {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px 24px;
+      border-radius: 13px;
+      padding: 13px 16px;
+      margin-bottom: 22px;
+      font-size: 0.85rem;
     }
-    a { color: var(--green); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .back { display: inline-block; margin-bottom: 18px; font-size: 14px; font-weight: 600; }
-    h1 { font-size: 26px; letter-spacing: -0.02em; margin-bottom: 8px; }
-    .updated { font-size: 13px; color: var(--muted); margin-bottom: 22px; }
-    h2 { font-size: 17px; margin: 22px 0 8px; color: var(--text); }
-    p { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+
+    nav.toc ol {
+      padding-left: 18px;
+      columns: 2;
+      column-gap: 22px;
+    }
+
+    @media (max-width: 480px) {
+      nav.toc ol {
+        columns: 1;
+      }
+    }
+
+    nav.toc a {
+      color: var(--muted);
+      text-underline-offset: 3px;
+    }
+
+    section.policy {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      scroll-margin-top: 16px;
+    }
+
+    section.policy h2 {
+      font-size: 1.04rem;
+      letter-spacing: -0.015em;
+      margin-bottom: 8px;
+    }
+
+    section.policy p,
+    section.policy li {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    section.policy p + p,
+    section.policy p + ul,
+    section.policy ul + p {
+      margin-top: 8px;
+    }
+
+    section.policy ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    section.policy strong {
+      color: var(--text);
+    }
+
+    section.policy a,
+    footer a {
+      color: #67e8f9;
+      text-underline-offset: 3px;
+    }
+
+    section.affiliate {
+      border-color: var(--cyan-border);
+      background: linear-gradient(180deg, rgba(6, 182, 212, 0.08) 0%, var(--surface) 60%);
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      color: #d4d4d8;
+      background: #18181f;
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 6px;
+      word-break: break-word;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 22px;
+      padding-top: 16px;
+      font-size: 0.76rem;
+      color: var(--subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
   </style>
 </head>
 <body>
   <main class="container">
-    <a class="back" href="index.html">&larr; Back to SiliconVault</a>
-    <h1>Privacy Policy &amp; Affiliate Disclosure</h1>
-    <p class="updated">Last updated: December 13, 2026</p>
+    <header class="topbar">
+      <a class="brand" href="index.html">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
+        </span>
+        SiliconVault
+      </a>
+      <a class="back-link" href="index.html">&larr; Back to the hub</a>
+    </header>
 
-    <h2>1. FTC Affiliate Disclosure</h2>
-    <p>
-      In accordance with the U.S. Federal Trade Commission (FTC) guidelines (16 CFR Part 255), please assume that outbound product links on SiliconVault (including this website, our YouTube channel @siliconvaultofficial, and our Instagram account @siliconvault.official) may be affiliate links. If you click an affiliate link and purchase a subscription or service, SiliconVault may receive a commission at no additional cost to you.
-    </p>
+    <h1 id="top">Privacy Policy &amp; Affiliate Disclosure</h1>
+    <p class="updated">Effective date: December 26, 2026</p>
 
-    <h2>2. Information We Collect</h2>
-    <p>
-      This static website does not require user accounts, does not collect personal data through forms, and does not sell personal information. Checklist progress is saved locally in your browser via <code>localStorage</code> and never leaves your device. Standard web hosting logs (such as IP addresses and browser user agents) may be processed automatically by GitHub Pages to serve the site securely.
-    </p>
+    <section class="summary" aria-labelledby="summary-heading">
+      <h2 id="summary-heading">The short version</h2>
+      <ul>
+        <li>This hub is a static page hosted on <strong>GitHub Pages</strong>. GitHub logs basic request data, including your IP address, as any web host does.</li>
+        <li>Our own code sets <strong>no cookies</strong>, loads <strong>no analytics, ad pixels, or third-party scripts</strong>, and has no accounts or forms.</li>
+        <li>Your checklist progress is saved <strong>only in your browser</strong> (<code>localStorage</code>) and is never sent to us.</li>
+        <li>An optional <code>?src=</code> tag in the URL is copied onto the <strong>Incogni affiliate link</strong> so we can see which channel a click came from.</li>
+        <li>Payhip (Kit checkout), Incogni, Instagram, and YouTube are external sites with their own privacy policies.</li>
+      </ul>
+    </section>
 
-    <h2>3. Third-Party Links &amp; Partner Cookies</h2>
-    <p>
-      When you click an outbound link to a third-party service or affiliate partner, that partner may place a referral cookie on your browser in accordance with their own privacy policy to attribute the referral. We encourage you to review the privacy policy of every third-party site you visit.
-    </p>
+    <nav class="toc" aria-label="Contents">
+      <ol>
+        <li><a href="#who">Who we are</a></li>
+        <li><a href="#hosting">Hosting &amp; server logs</a></li>
+        <li><a href="#storage">Cookies &amp; localStorage</a></li>
+        <li><a href="#src">The ?src= attribution tag</a></li>
+        <li><a href="#external">External links &amp; purchases</a></li>
+        <li><a href="#affiliates">Affiliate disclosure</a></li>
+        <li><a href="#not-do">What we don't do</a></li>
+        <li><a href="#choices">Your choices &amp; rights</a></li>
+        <li><a href="#children">Children</a></li>
+        <li><a href="#changes">Changes &amp; contact</a></li>
+      </ol>
+    </nav>
 
-    <h2>4. Educational Disclaimer</h2>
-    <p>
-      All content published by SiliconVault is for informational and educational purposes only and does not constitute legal, financial, or professional cybersecurity consulting advice.
-    </p>
+    <section class="policy" id="who" aria-labelledby="who-h">
+      <h2 id="who-h">1. Who we are</h2>
+      <p>
+        SiliconVault publishes short consumer cybersecurity videos on Instagram
+        (<code>@siliconvault.official</code>) and YouTube (<code>@siliconvaultofficial</code>).
+        This policy covers the SiliconVault hub page (<a href="index.html">index.html</a>) and this page.
+        It does not cover the external websites we link to.
+      </p>
+    </section>
 
-    <h2>5. Contact</h2>
-    <p>
-      For partnership inquiries or questions regarding this policy, please reach out via our official channels on
-      <a href="https://www.youtube.com/@siliconvaultofficial" target="_blank" rel="noopener noreferrer">YouTube</a> or
-      <a href="https://www.instagram.com/siliconvault.official/" target="_blank" rel="noopener noreferrer">Instagram</a>.
-    </p>
+    <section class="policy" id="hosting" aria-labelledby="hosting-h">
+      <h2 id="hosting-h">2. Hosting &amp; server logs (GitHub Pages)</h2>
+      <p>
+        The hub is a set of static HTML files served by <strong>GitHub Pages</strong>, a service of GitHub, Inc.
+        Like any web server, GitHub receives standard request information when your browser loads a page,
+        such as your <strong>IP address</strong>, the page requested, date and time, browser user agent, and referring page.
+        GitHub states that visitor IP addresses on GitHub Pages sites are logged and stored for security purposes.
+      </p>
+      <p>
+        The standard GitHub Pages service does not give us per-visitor access logs, and we do not run our own
+        analytics on top of it. GitHub's handling of this data is described in the
+        <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub General Privacy Statement</a>
+        and the
+        <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages" target="_blank" rel="noopener noreferrer">GitHub Pages documentation</a>.
+      </p>
+    </section>
+
+    <section class="policy" id="storage" aria-labelledby="storage-h">
+      <h2 id="storage-h">3. Cookies &amp; localStorage</h2>
+      <p>
+        Our pages do not set cookies. The free 3-step checklist uses your browser's <code>localStorage</code>
+        under a single key, <code>sv_quickstart_v2</code>, to remember which boxes you ticked — for example
+        <code>{"qs-1":true,"qs-2":false}</code>. Nothing else is stored.
+      </p>
+      <ul>
+        <li>This value stays on your device. Our code never transmits it anywhere.</li>
+        <li>If your browser blocks storage (for example, some private modes), the checklist still works but will not remember your progress.</li>
+        <li>You can delete it at any time by clearing site data for this site in your browser settings.</li>
+      </ul>
+      <p>
+        External sites you choose to visit from the hub (Payhip, Incogni and its affiliate tracking domain,
+        Instagram, YouTube) may set their own cookies under their own policies.
+      </p>
+    </section>
+
+    <section class="policy" id="src" aria-labelledby="src-h">
+      <h2 id="src-h">4. The <code>?src=</code> attribution tag</h2>
+      <p>
+        Links in our video descriptions and bios may include a short source tag, such as
+        <code>?src=ig</code> or <code>?src=yt</code>, so we can tell which channel sends visitors.
+        Here is exactly what happens to it:
+      </p>
+      <ul>
+        <li>A script running <strong>in your browser</strong> reads the tag from the page URL, lowercases it, keeps only letters, numbers, <code>_</code> and <code>-</code>, and trims it to 24 characters.</li>
+        <li>It then sets the <code>aff_sub</code> parameter on the <strong>Incogni affiliate link</strong> to <code>hub_&lt;tag&gt;</code> (or <code>hub</code> when no tag is present).</li>
+        <li>The tag is <strong>not</strong> saved to <code>localStorage</code> or cookies and is <strong>not</strong> sent to us by our code. It is not added to the Payhip link.</li>
+        <li>Incogni and its affiliate network receive the tag only if you click that link. Our affiliate reports then show click and sign-up counts grouped by this tag; they do not identify you to us by name.</li>
+      </ul>
+      <p>
+        The tag identifies a channel, not a person. Like any URL, the full address (including the tag) may also
+        appear in GitHub's server logs and your own browser history.
+      </p>
+    </section>
+
+    <section class="policy" id="external" aria-labelledby="external-h">
+      <h2 id="external-h">5. External links &amp; purchases</h2>
+      <ul>
+        <li>
+          <strong>Payhip — The 2027 Home &amp; Family Cyber Lockdown Kit ($7).</strong> The "Download the Complete Family Kit"
+          button opens our product page on Payhip, which runs the checkout with its payment processors (card or PayPal).
+          We never see or store your full card number. As the seller, Payhip shares with us the details needed to deliver
+          and support your order, such as your email address and purchase record. We use them only to fulfill the order,
+          answer support or refund requests, and meet legal and tax obligations. See the
+          <a href="https://payhip.com/privacy" target="_blank" rel="noopener noreferrer">Payhip Privacy Policy</a>.
+        </li>
+        <li>
+          <strong>Incogni.</strong> An affiliate link (see <a href="#affiliates">Section 6</a>). If you sign up, your
+          account and payment are handled by Incogni under its own privacy policy, available on incogni.com.
+        </li>
+        <li>
+          <strong>Instagram and YouTube.</strong> Links to our social profiles are governed by Meta's and Google's policies.
+        </li>
+      </ul>
+      <p>
+        All outbound links on the hub use <code>rel="noreferrer"</code>, so modern browsers do not send the hub's address
+        as the referring page when you leave. The Incogni link still carries the <code>aff_sub</code> tag described above.
+      </p>
+    </section>
+
+    <section class="policy affiliate" id="affiliates" aria-labelledby="affiliates-h">
+      <h2 id="affiliates-h">6. Affiliate disclosure (FTC)</h2>
+      <p>
+        <strong>The Incogni button on the hub is an affiliate link.</strong> If you subscribe through it, SiliconVault may
+        earn a commission at no extra cost to you. This does not change the price you pay.
+      </p>
+      <p>
+        <strong>The $7 Kit is our own product</strong>, sold through Payhip. That button is not an affiliate link.
+        The Kit PDF itself contains two optional, clearly labeled affiliate links: <strong>Incogni</strong> (data broker removal)
+        and <strong>Surfshark</strong> (VPN for public Wi-Fi). Both are tagged <code>aff_sub=pdf_kit_2027</code>
+        so we can tell clicks from the PDF apart from clicks on the hub.
+      </p>
+      <p>
+        We recommend paid tools only for problems that free, built-in device settings cannot solve. No tool can guarantee
+        complete protection, and you should review any service before you subscribe.
+      </p>
+    </section>
+
+    <section class="policy" id="not-do" aria-labelledby="not-do-h">
+      <h2 id="not-do-h">7. What we don't do</h2>
+      <ul>
+        <li>We do not sell or rent personal information.</li>
+        <li>We do not use analytics tools, advertising pixels, session recording, or browser fingerprinting on the hub.</li>
+        <li>We do not ask you to create an account or submit any form on the hub.</li>
+        <li>We do not load web fonts, images, or scripts from third-party servers on these pages.</li>
+      </ul>
+      <p>
+        Data collection is not zero, though: GitHub's server logs, Payhip's checkout, and affiliate tracking (only if you click)
+        all involve some processing, as described above.
+      </p>
+    </section>
+
+    <section class="policy" id="choices" aria-labelledby="choices-h">
+      <h2 id="choices-h">8. Your choices &amp; rights</h2>
+      <ul>
+        <li><strong>Clear local data:</strong> remove <code>sv_quickstart_v2</code> by clearing this site's data in your browser.</li>
+        <li><strong>Skip attribution:</strong> open the hub without <code>?src=</code>, or visit incogni.com directly instead of using our link.</li>
+        <li><strong>Block scripts:</strong> with JavaScript disabled the page still loads. Checklist progress will not be saved and the Incogni link is used without your source tag.</li>
+        <li>
+          <strong>Order data:</strong> depending on where you live (for example, under US state privacy laws or the GDPR),
+          you may have the right to access, correct, or delete personal information we hold about your Payhip order.
+          Contact us as described below. For data held by GitHub, Payhip, or Incogni, you can also contact them directly.
+        </li>
+      </ul>
+    </section>
+
+    <section class="policy" id="children" aria-labelledby="children-h">
+      <h2 id="children-h">9. Children</h2>
+      <p>
+        The hub is meant for adults managing household security. It is not directed to children under 13, and we do not
+        knowingly collect personal information from them.
+      </p>
+    </section>
+
+    <section class="policy" id="changes" aria-labelledby="changes-h">
+      <h2 id="changes-h">10. Security, changes &amp; contact</h2>
+      <p>
+        GitHub Pages serves the hub over HTTPS. No website or transmission method is perfectly secure, but our pages store
+        no personal data on our side.
+      </p>
+      <p>
+        If our practices change (for example, if we add analytics or a newsletter), we will update this page and its effective date
+        before the change goes live.
+      </p>
+      <p>
+        Questions or privacy requests: send a direct message to
+        <a href="https://www.instagram.com/siliconvault.official/" target="_blank" rel="noopener noreferrer">@siliconvault.official on Instagram</a>,
+        or use the seller contact option on our Payhip product page for order-related requests.
+      </p>
+    </section>
+
+    <footer>
+      <p>
+        &copy; 2026–2027 SiliconVault &middot;
+        <a href="index.html">Back to the SiliconVault hub</a> &middot;
+        <a href="#top">Back to top</a>
+      </p>
+    </footer>
   </main>
 </body>
 </html>

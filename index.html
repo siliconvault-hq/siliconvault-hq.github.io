@@ -128,6 +128,22 @@
       font-size: 0.94rem;
     }
 
+    .kit-bridge {
+      margin: 16px 0 22px;
+      padding: 12px 14px;
+      border-left: 3px solid var(--green);
+      background: var(--green-soft);
+      border-radius: 8px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .kit-bridge a {
+      color: var(--green);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
     /* Primary Offer Card: $7 Lockdown Kit */
     .kit-card {
       position: relative;
@@ -633,76 +649,6 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- PRIMARY OFFER (#1): $7 DIGITAL LOCKDOWN KIT (DIRECT PAYHIP CHECKOUT)  -->
-    <!-- ===================================================================== -->
-    <section class="kit-card" aria-labelledby="kit-heading">
-      <div class="kit-eyebrow-row">
-        <span class="badge-primary">Instant PDF Playbook + Printable Card</span>
-        <span class="price-pill">
-          <span class="price-now">$7</span>
-          <span class="price-note">one-time</span>
-        </span>
-      </div>
-
-      <h2 class="kit-title" id="kit-heading">
-        The 2027 US Home &amp; Family Cyber Lockdown Kit
-      </h2>
-      <p class="kit-sub">
-        Stop piecing together 30-second clips. Get step-by-step menu paths, router gateway
-        tables, and official US recovery phone numbers in one print-ready PDF: 5 modules
-        plus a detachable emergency card.
-      </p>
-
-      <ul class="kit-list">
-        <li>
-          <span class="kit-check" aria-hidden="true">&#10003;</span>
-          <span><strong>Home Router Hardening Sheet:</strong> Default admin gateways for Xfinity, AT&amp;T, Verizon Fios, Spectrum, TP-Link, Netgear &amp; ASUS, plus 6 core switches (remote admin, WPS, UPnP, WPA3, ISP hotspot sharing, guest-network isolation) and malware-blocking DNS.</span>
-        </li>
-        <li>
-          <span class="kit-check" aria-hidden="true">&#10003;</span>
-          <span><strong>iPhone &amp; Android Anti-Theft Blueprint:</strong> iOS 18+ Stolen Device Protection and Android 15+ Theft Detection Lock, plus lock-screen USB access, 2FA previews, Wi-Fi auto-join, precise location, and spam-text filters.</span>
-        </li>
-        <li>
-          <span class="kit-check" aria-hidden="true">&#10003;</span>
-          <span><strong>Banking, Carrier SIM-Swap &amp; OAuth Defense:</strong> Number-lock menu paths for AT&amp;T, Verizon &amp; T-Mobile, Venmo / Cash App / Zelle settings, and how to revoke old Google / Apple OAuth app access.</span>
-        </li>
-        <li>
-          <span class="kit-check" aria-hidden="true">&#10003;</span>
-          <span><strong>Free Credit Freezes &amp; Data Broker Opt-Outs:</strong> Official links and phone numbers for Equifax, Experian, TransUnion, ChexSystems, and the IRS IP PIN, plus manual opt-out paths for Google &ldquo;Results about you&rdquo; and 4 major people-search sites.</span>
-        </li>
-        <li>
-          <span class="kit-check" aria-hidden="true">&#10003;</span>
-          <span><strong>Parents &amp; Grandparents Scam-Proofing:</strong> Offline family AI voice-clone Safe-Word protocol, robocall silencing, Trusted Contact setup, and a red-flag decoder for toll, USPS, and bank-call scams.</span>
-        </li>
-        <li>
-          <span class="kit-check" aria-hidden="true">&#10003;</span>
-          <span><strong>Printable 1-Page Emergency Freeze &amp; Recovery Card:</strong> Carrier SIM-swap, 3-bureau credit freeze, ChexSystems, FTC, and FBI IC3 contacts, plus a fill-in-by-hand household worksheet.</span>
-        </li>
-        <li>
-          <span class="kit-check" aria-hidden="true">&#10003;</span>
-          <span><strong>Household use</strong> &mdash; Buy one $7 copy and print or share it with your spouse, kids, and parents.</span>
-        </li>
-      </ul>
-      <p class="kit-aff-note">
-        The PDF includes two optional, clearly labeled affiliate links (Incogni and Surfshark).
-      </p>
-
-      <a
-        id="kitCheckoutBtn"
-        class="btn-primary"
-        href="https://payhip.com/b/TdEer"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Download the Complete Family Kit ($7) &rarr;
-      </a>
-      <p class="kit-meta">
-        <strong style="color: #bbf7d0;">Buy once &middot; Share with your whole family &amp; parents</strong><br />
-        Instant PDF download &middot; Card / PayPal checkout handled by Payhip &middot; No subscription
-      </p>
-    </section>
-
-    <!-- ===================================================================== -->
     <!-- FREE 3-ITEM QUICK-START CHECKLIST (progress kept in localStorage)    -->
     <!-- ===================================================================== -->
     <section aria-labelledby="quick-checklist-heading">
@@ -767,6 +713,81 @@
           </div>
         </article>
       </div>
+      <p class="kit-bridge">
+        Done with all 3? That&rsquo;s the quick start. The complete $7 Kit goes further:
+        5 modules (router, phones, accounts, credit, parents) plus a printable 1-page
+        emergency card. <a href="#kit">See what&rsquo;s inside &darr;</a>
+      </p>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PRIMARY OFFER (#1): $7 DIGITAL LOCKDOWN KIT (DIRECT PAYHIP CHECKOUT)  -->
+    <!-- ===================================================================== -->
+    <section class="kit-card" id="kit" aria-labelledby="kit-heading">
+      <div class="kit-eyebrow-row">
+        <span class="badge-primary">Instant PDF Playbook + Printable Card</span>
+        <span class="price-pill">
+          <span class="price-now">$7</span>
+          <span class="price-note">one-time</span>
+        </span>
+      </div>
+
+      <h2 class="kit-title" id="kit-heading">
+        The 2027 US Home &amp; Family Cyber Lockdown Kit
+      </h2>
+      <p class="kit-sub">
+        Stop piecing together 30-second clips. Get step-by-step menu paths, router gateway
+        tables, and official US recovery phone numbers in one print-ready PDF: 5 modules
+        plus a detachable emergency card.
+      </p>
+
+      <ul class="kit-list">
+        <li>
+          <span class="kit-check" aria-hidden="true">&#10003;</span>
+          <span><strong>Home Router Hardening Sheet:</strong> Default admin gateways for Xfinity, AT&amp;T, Verizon Fios, Spectrum, TP-Link, Netgear &amp; ASUS, plus 6 core switches (remote admin, WPS, UPnP, WPA3, ISP hotspot sharing, guest-network isolation) and malware-blocking DNS.</span>
+        </li>
+        <li>
+          <span class="kit-check" aria-hidden="true">&#10003;</span>
+          <span><strong>iPhone &amp; Android Anti-Theft Blueprint:</strong> iOS 18+ Stolen Device Protection and Android 15+ Theft Detection Lock, plus lock-screen USB access, 2FA previews, Wi-Fi auto-join, precise location, and spam-text filters.</span>
+        </li>
+        <li>
+          <span class="kit-check" aria-hidden="true">&#10003;</span>
+          <span><strong>Banking, Carrier SIM-Swap &amp; OAuth Defense:</strong> Number-lock menu paths for AT&amp;T, Verizon &amp; T-Mobile, Venmo / Cash App / Zelle settings, and how to revoke old Google / Apple OAuth app access.</span>
+        </li>
+        <li>
+          <span class="kit-check" aria-hidden="true">&#10003;</span>
+          <span><strong>Free Credit Freezes &amp; Data Broker Opt-Outs:</strong> Official links and phone numbers for Equifax, Experian, TransUnion, ChexSystems, and the IRS IP PIN, plus manual opt-out paths for Google &ldquo;Results about you&rdquo; and 4 major people-search sites.</span>
+        </li>
+        <li>
+          <span class="kit-check" aria-hidden="true">&#10003;</span>
+          <span><strong>Parents &amp; Grandparents Scam-Proofing:</strong> Offline family AI voice-clone Safe-Word protocol, robocall silencing, Trusted Contact setup, and a red-flag decoder for toll, USPS, and bank-call scams.</span>
+        </li>
+        <li>
+          <span class="kit-check" aria-hidden="true">&#10003;</span>
+          <span><strong>Printable 1-Page Emergency Freeze &amp; Recovery Card:</strong> Carrier SIM-swap, 3-bureau credit freeze, ChexSystems, FTC, and FBI IC3 contacts, plus a fill-in-by-hand household worksheet.</span>
+        </li>
+        <li>
+          <span class="kit-check" aria-hidden="true">&#10003;</span>
+          <span><strong>Household use</strong> &mdash; Buy one $7 copy and print or share it with your spouse, kids, and parents.</span>
+        </li>
+      </ul>
+      <p class="kit-aff-note">
+        The PDF includes two optional, clearly labeled affiliate links (Incogni and Surfshark).
+      </p>
+
+      <a
+        id="kitCheckoutBtn"
+        class="btn-primary"
+        href="https://payhip.com/b/TdEer"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Download the Complete Family Kit ($7) &rarr;
+      </a>
+      <p class="kit-meta">
+        <strong style="color: #bbf7d0;">Buy once &middot; Share with your whole family &amp; parents</strong><br />
+        Instant PDF download &middot; Card / PayPal checkout handled by Payhip &middot; No subscription
+      </p>
     </section>
 
     <!-- ===================================================================== -->
